@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sshpq"
+version = "0.1.0"
+description = "Audit your ~/.ssh/config and upgrade every host to the strongest post-quantum key exchange it supports, without breaking connectivity."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Preslav Iliev" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["ssh", "openssh", "post-quantum", "ml-kem", "sntrup761", "security", "hardening"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security :: Cryptography",
+    "Topic :: System :: Networking",
+    "Topic :: System :: Systems Administration",
+]
+
+[project.urls]
+Homepage = "https://github.com/preslaviliev93/sshpq"
+Issues = "https://github.com/preslaviliev93/sshpq/issues"
+
+[project.scripts]
+sshpq = "sshpq.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["live: needs network access and an ssh client (deselect with -m 'not live')"]
