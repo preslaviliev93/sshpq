@@ -16,7 +16,7 @@ Honest checklist for the v0.1 build. Checked = implemented **and** covered by a 
 - [x] Unit tests (parser, planner, rewriter, packet parsing) + fake SSH server integration test
 - [x] Live checks against real servers
 - [x] README with examples
-- [ ] GitHub Actions CI (Linux / macOS / Windows, Python 3.9–3.13, real `sshd` integration job)
+- [x] GitHub Actions CI (Linux / macOS / Windows, Python 3.9 + 3.13, real `sshd` integration job): green; in CI a real `ssh` negotiates `mlkem768x25519-sha256` after `upgrade --apply`
 
 Test status: 45 tests pass locally (Windows 11, Python 3.13, OpenSSH 10.0p2). The 46th, marked `live`, also passes against github.com. Live dry runs against github.com, gitlab.com, codeberg.org, bitbucket.org, sdf.org and test.rebex.net.
 
